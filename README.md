@@ -1,36 +1,27 @@
-# GHOST SHELL // GSH-9000X CRT TERMINAL EMULATOR
+# Ghost Shell
 
 [![CI](https://github.com/tahaenasraoui-debug/ghost-shell/actions/workflows/ci.yml/badge.svg)](https://github.com/tahaenasraoui-debug/ghost-shell/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-33ff66?style=flat-square)](LICENSE)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-33ff66?style=flat-square)
-![Web Audio API](https://img.shields.io/badge/Audio-Procedural_WebAudio-ffb000?style=flat-square)
-![HTML5 Canvas](https://img.shields.io/badge/Shaders-HTML5_Canvas-00f0ff?style=flat-square)
 
-**Ghost Shell** is a zero-dependency, retro-futuristic cathode-ray tube (CRT) terminal emulator that runs entirely in the browser. Built from scratch with TypeScript, HTML5 Canvas, the native Web Audio API, and scoped CSS, it features real-time procedural sound synthesis, optical phosphor filters, interactive Canvas shaders, an in-memory virtual filesystem, and a custom command-line parser.
-
----
+Browser-based CRT terminal emulator built with TypeScript, HTML5 Canvas, Web Audio API, and CSS — zero runtime dependencies. Includes procedural sound effects, phosphor themes, Canvas shaders, an in-memory virtual filesystem, and a custom command parser.
 
 ## Preview
 
 ![Ghost Shell CRT Terminal Emulator Preview](assets/screenshot.png)
 
----
-
 ## Table of Contents
 
 1. [Quick Start](#quick-start)
-2. [How It Works (System Architecture)](#how-it-works-system-architecture)
-3. [Hardware Bezel & Keyboard Shortcuts](#hardware-bezel--keyboard-shortcuts)
-4. [Complete Command Reference](#complete-command-reference)
+2. [Architecture](#architecture)
+3. [Controls & Shortcuts](#controls--shortcuts)
+4. [Command Reference](#command-reference)
    - [System & Virtual Filesystem Commands](#1-system--virtual-filesystem-commands)
    - [Visual, CRT & Audio Commands](#2-visual-crt--audio-commands)
    - [Utility, Math & Cryptography Commands](#3-utility-math--cryptography-commands)
 5. [Project Structure](#project-structure)
 6. [Contributing](#contributing)
-
----
 
 ## Quick Start
 
@@ -67,11 +58,9 @@ npm run build
 npm run preview
 ```
 
----
+## Architecture
 
-## How It Works (System Architecture)
-
-Ghost Shell avoids external terminal libraries (`xterm.js`), UI frameworks, and pre-recorded audio assets. Every visual and auditory detail is computed mathematically at runtime.
+Ghost Shell avoids external terminal libraries (`xterm.js`), UI frameworks, and pre-recorded audio assets. All visual effects and sound effects are generated at runtime.
 
 ### 1. Procedural Web Audio Synthesizer (`src/core/audio.ts`)
 All sound effects are generated in real time using the browser's native `AudioContext`:
@@ -84,14 +73,14 @@ All sound effects are generated in real time using the browser's native `AudioCo
 
 ### 2. Optical CRT & Phosphor Engine (`src/effects/crt.css`)
 The monitor chassis and glass tube use layered CSS composites:
-- **Five Authentic Phosphor Coatings:** Driven by `[data-theme]` CSS custom properties that dynamically re-color text glow, scanbars, scrollbars, and HTML5 Canvas shaders:
+- **Five Phosphor Themes:** Driven by `[data-theme]` CSS custom properties that dynamically re-color text glow, scanbars, scrollbars, and HTML5 Canvas shaders:
   - `green` — **P1 Willemite Green** (`525nm`)
   - `amber` — **P3 Monochrome Amber** (`590nm`)
   - `cyan` — **P4 Cybernetic Cyan** (`485nm`)
   - `magenta` — **P7 Synthwave Magenta** (`615nm`)
   - `white` — **P45 Paper White** (`545nm`)
 - **Scanlines & RGB Aperture Grille:** Uses `repeating-linear-gradient` overlays for horizontal scanlines and vertical sub-pixel RGB shadow masks, paired with a rolling `60Hz` refresh bar and radial glass vignette.
-- **Hardware Degauss & Glitch Animations:** CSS keyframe transforms apply skew, scale, hue-rotation, and RGB chromatic aberration (`text-shadow` splitting) on demand.
+- **Degauss & Glitch Animations:** CSS keyframe transforms apply skew, scale, hue-rotation, and RGB chromatic aberration (`text-shadow` splitting) on demand.
 
 ### 3. HTML5 Canvas Shader Pipeline (`src/core/terminal.ts`)
 An underlying `<canvas id="fx-canvas">` layer runs at 60 FPS via `requestAnimationFrame` and automatically syncs its color palette with the active phosphor theme:
@@ -109,9 +98,7 @@ An underlying `<canvas id="fx-canvas">` layer runs at 60 FPS via `requestAnimati
 ### 5. Zero-`eval()` Recursive-Descent Math Engine (`src/commands/utility.ts`)
 The `calc` command uses a custom recursive-descent parser (`SafeMathEvaluator`) rather than JavaScript's `eval()`. It respects operator precedence (`()`, unary `+/-`, `^`, `*/%`, `+-`), detects division by zero, and supports mathematical constants (`pi`, `e`) and functions (`sqrt`, `sin`, `cos`, `tan`, `abs`, `log`, `ln`, `round`).
 
----
-
-## Hardware Bezel & Keyboard Shortcuts
+## Controls & Shortcuts
 
 ### Keyboard Shortcuts
 
@@ -130,14 +117,12 @@ The `calc` command uses a custom recursive-descent parser (`SafeMathEvaluator`) 
 | Bezel Button | Function |
 | :--- | :--- |
 | **DEGAUSS** | Fires the magnetic degaussing coil (screen warp animation + sub-bass discharge) |
-| **PHOSPHOR** | Cycles through the 5 phosphor coatings (`green` -> `amber` -> `cyan` -> `magenta` -> `white`) |
+| **PHOSPHOR** | Cycles through the 5 phosphor themes (`green` -> `amber` -> `cyan` -> `magenta` -> `white`) |
 | **CRT FX** | Toggles scanlines, RGB aperture grille, and 60Hz flicker filters on or off |
 | **AUDIO** | Toggles the procedural Web Audio synthesizer and ambient cathode hum |
 | **POWER** | Collapses or restores the CRT cathode beam and powers down the display |
 
----
-
-## Complete Command Reference
+## Command Reference
 
 ### 1. System & Virtual Filesystem Commands
 
@@ -145,7 +130,7 @@ The `calc` command uses a custom recursive-descent parser (`SafeMathEvaluator`) 
 | :--- | :--- | :--- | :--- |
 | `help` | `?`, `man` | `help [command]` | List all commands or inspect a specific command's manual |
 | `clear` | `cls` | `clear` | Clear the terminal phosphor viewport buffer |
-| `sysinfo` | `neofetch`, `status` | `sysinfo` | Display ASCII crest, hardware telemetry, uptime, and phosphor specs |
+| `sysinfo` | `neofetch`, `status` | `sysinfo` | Display ASCII crest, system stats, uptime, and phosphor specs |
 | `whoami` | `id` | `whoami` | Print active operator identity (`king`) and security clearance |
 | `ls` | `dir` | `ls` | List all files in the virtual filesystem with permissions and byte sizes |
 | `cat` | `read`, `type` | `cat <filename>` | Print the contents of a virtual file |
@@ -165,8 +150,6 @@ write mission.log "Uplink established on node NEON-7"
 env SECTOR=RABAT-CORE
 history --clear
 ```
-
----
 
 ### 2. Visual, CRT & Audio Commands
 
@@ -195,8 +178,6 @@ glitch 800
 fx stop
 ```
 
----
-
 ### 3. Utility, Math & Cryptography Commands
 
 | Command | Aliases | Usage | Description |
@@ -207,7 +188,7 @@ fx stop
 | `hash` | `crypto`, `encode` | `hash <algo> <text>` | Encode or hash text via `sha256`, `base64`, `hex`, `rot13`, or `binary` |
 | `hex` | `hexdump` | `hex <file\|text>` | Generate a 16-byte offset hexadecimal + ASCII dump of a file or string |
 | `scan` | `ping`, `trace` | `scan [host]` | Run an animated subnet relay and port diagnostic sweep |
-| `weather` | `atmos` | `weather [sector]` | Display atmospheric telemetry for a given sector |
+| `weather` | `atmos` | `weather [sector]` | Display simulated weather for a given sector |
 
 **Utility & Crypto Examples:**
 ```bash
@@ -219,8 +200,6 @@ hash base64 "KING"
 hex security.key
 scan 10.244.8.1
 ```
-
----
 
 ## Project Structure
 
@@ -235,7 +214,7 @@ ghost-shell/
 ├── package-lock.json         # Deterministic dependency lockfile
 ├── tsconfig.json             # Strict ES2022 + DOM TypeScript configuration
 ├── vite.config.ts            # Vite bundler & dev server configuration
-├── index.html                # CRT monitor chassis, HUD telemetry, & bezel DOM
+├── index.html                # CRT monitor chassis, HUD, & bezel DOM
 ├── README.md                 # Architecture & command documentation
 ├── assets/
 │   └── screenshot.png        # CRT terminal preview screenshot
@@ -258,8 +237,6 @@ ghost-shell/
         └── utility.ts        # Safe math parser, hashing, hexdump, & network tools
 ```
 
----
-
 ## Contributing
 
 Contributions, bug reports, and feature suggestions are welcome. For larger changes or new features, please open an issue first to discuss the approach before writing code.
@@ -280,8 +257,6 @@ Contributions, bug reports, and feature suggestions are welcome. For larger chan
 Keep the zero-runtime-dependency constraint (dev tooling only).
 
 When reporting bugs, please include steps to reproduce, expected vs. actual behavior, and your environment details (OS and browser/Node.js version).
-
----
 
 ## License
 
