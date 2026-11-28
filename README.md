@@ -28,6 +28,7 @@
    - [Visual, CRT & Audio Commands](#2-visual-crt--audio-commands)
    - [Utility, Math & Cryptography Commands](#3-utility-math--cryptography-commands)
 5. [Project Structure](#project-structure)
+6. [Contributing](#contributing)
 
 ---
 
@@ -256,6 +257,29 @@ ghost-shell/
         ├── visual.ts         # Phosphor themes, Canvas shaders, & audio commands
         └── utility.ts        # Safe math parser, hashing, hexdump, & network tools
 ```
+
+---
+
+## Contributing
+
+Contributions, bug reports, and feature suggestions are welcome. For larger changes or new features, please open an issue first to discuss the approach before writing code.
+
+1. Fork the repository and create a branch from `main` (e.g., `git checkout -b fix/short-description` or `feat/short-description`).
+2. Keep pull requests focused on a single change and follow the existing code style.
+3. Run the local checks before opening a PR:
+
+   ```bash
+   npm run lint
+   npm run typecheck
+   npm test
+   npm run build
+   ```
+
+4. Open a Pull Request describing what changed and why (include a screenshot or GIF for UI/visual changes, and link any related issue).
+
+Keep the zero-runtime-dependency constraint (dev tooling only).
+
+When reporting bugs, please include steps to reproduce, expected vs. actual behavior, and your environment details (OS and browser/Node.js version).
 
 ---
 
