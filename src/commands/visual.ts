@@ -124,7 +124,7 @@ export const visualCommands: CommandDefinition[] = [
     execute: async ({ terminal }) => {
         terminal.triggerDegauss();
         await terminal.print(
-            '⚡ MAGNETIC DEGAUSS COIL DISCHARGED // APERTURE GRILLE REALIGNED.',
+            '[DEGAUSS] MAGNETIC DEGAUSS COIL DISCHARGED // APERTURE GRILLE REALIGNED.',
             { type: 'warning' }
         );
     }
