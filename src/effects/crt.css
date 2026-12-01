@@ -79,8 +79,9 @@ body {
 
 /* Outer Monitor Chassis */
 .crt-chassis {
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    min-height: 100dvh;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -382,8 +383,16 @@ body {
     border-collapse: collapse;
     margin: 6px 0 10px 0;
     width: 100%;
-    max-width: 860px;
+    max-width: 100%;
     font-size: 0.88rem;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.term-table th,
+.term-table td:nth-child(1),
+.term-table td:nth-child(2) {
+    white-space: nowrap;
 }
 
 .term-table th,
@@ -450,7 +459,7 @@ body {
     color: var(--phosphor-bg-deep);
     min-width: 0.6ch;
     box-shadow: 0 0 10px var(--phosphor-glow);
-    animation: cursor-blink 1s steps(2, start) infinite;
+    opacity: 0.92;
 }
 
 /* Bottom Function Key Bar */
@@ -533,9 +542,17 @@ body {
     color 0.15s ease;
 }
 
-.hw-btn:hover {
-    color: #f3f4f6;
-    border-color: #5b6273;
+@media (hover: hover) and (pointer: fine) {
+    .hw-btn:hover {
+        color: #f3f4f6;
+        border-color: #5b6273;
+    }
+}
+
+.hw-btn:focus-visible,
+.crt-screen:focus-visible {
+    outline: 2px solid var(--phosphor-primary);
+    outline-offset: 2px;
 }
 
 .hw-btn:active {
@@ -564,7 +581,7 @@ body {
     border-radius: 50%;
     background: #ef4444;
     box-shadow: 0 0 6px #ef4444;
-    transition: all 0.25s ease;
+    transition: background-color 0.25s ease;
 }
 
 .crt-chassis[data-power='on'] .hw-led {
@@ -598,7 +615,7 @@ body {
 
 /* Degauss & Glitch Effects */
 .crt-screen.is-degaussing {
-    animation: degauss-pulse 0.95s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    animation: degauss-pulse 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .crt-screen.is-glitching .phosphor-layer {
@@ -617,17 +634,6 @@ body {
 }
 
 /* Keyframe Animations */
-@keyframes cursor-blink {
-    0%,
-    49% {
-        opacity: 1;
-    }
-    50%,
-    100% {
-        opacity: 0.12;
-    }
-}
-
 @keyframes scanbar-roll {
     0% {
         top: -120px;
@@ -735,5 +741,29 @@ body {
 
     .term-line-ascii {
         font-size: 0.62rem;
+    }
+
+    .term-table {
+        display: block;
+        overflow-x: auto;
+        font-size: 0.78rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .crt-chassis[data-crt='on'] .crt-scanbar,
+    .crt-chassis[data-crt='on'] .phosphor-layer,
+    .crt-screen.is-degaussing,
+    .crt-screen.is-glitching .phosphor-layer {
+        animation: none !important;
+    }
+
+    .phosphor-layer,
+    .hw-btn,
+    .hw-btn-cap,
+    .hw-led,
+    .crt-scanlines,
+    .crt-aperture {
+        transition: none !important;
     }
 }
