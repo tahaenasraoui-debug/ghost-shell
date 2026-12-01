@@ -9,7 +9,11 @@ Browser-based CRT terminal emulator built with TypeScript, HTML5 Canvas, Web Aud
 
 ## Preview
 
-![Ghost Shell CRT Terminal Emulator Preview](assets/screenshot.png)
+![Ghost Shell Demo](docs/assets/demo.gif)
+
+| Desktop (1440×900) | Mobile (390×844) |
+| :---: | :---: |
+| ![Desktop](docs/assets/desktop.png) | ![Mobile](docs/assets/mobile.png) |
 
 ## Table of Contents
 
