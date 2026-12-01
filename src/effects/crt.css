@@ -383,8 +383,16 @@ body {
     border-collapse: collapse;
     margin: 6px 0 10px 0;
     width: 100%;
-    max-width: 860px;
+    max-width: 100%;
     font-size: 0.88rem;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.term-table th,
+.term-table td:nth-child(1),
+.term-table td:nth-child(2) {
+    white-space: nowrap;
 }
 
 .term-table th,
@@ -733,6 +741,12 @@ body {
 
     .term-line-ascii {
         font-size: 0.62rem;
+    }
+
+    .term-table {
+        display: block;
+        overflow-x: auto;
+        font-size: 0.78rem;
     }
 }
 
